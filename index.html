@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at top, #243b59, #091526 75%);
+    color: #fff4dc;
+}
+
+/* Stars */
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #f7dca0, transparent),
+    radial-gradient(2px 2px at 85% 65%, white, transparent),
+    radial-gradient(2px 2px at 35% 80%, white, transparent);
+    background-size: 180px 180px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* Snow */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Main card */
+.card {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 420px);
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #c9aa70;
+    border-radius: 20px;
+    background: rgba(13, 31, 49, .88);
+    box-shadow: 0 0 35px rgba(218, 181, 111, .18);
+}
+
+.top {
+    color: #e7c98f;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.tree {
+    font-size: 75px;
+    margin: 15px 0;
+    filter: drop-shadow(0 0 15px #e7c98f);
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+    color: #f4dba9;
+    margin: 10px 0;
+}
+
+.year {
+    color: #e7c98f;
+    letter-spacing: 8px;
+    font-size: 22px;
+}
+
+.line {
+    color: #d4b77e;
+    margin: 22px 0;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+    color: #eee5d7;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: 1px solid #e7c98f;
+    border-radius: 30px;
+    background: transparent;
+    color: #f4dba9;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #e7c98f;
+    color: #102239;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    color: #f4dba9;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #d4b77e;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="card">
+
+    <div class="top">✦ A LITTLE WISH FOR YOU ✦</div>
+
+    <div class="tree">🎄</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <div class="line">✧ ───── ♡ ───── ✧</div>
+
+    <p>
+        A new year, a new chapter,
+        and 365 new chances to shine.
+    </p>
+
+    <button onclick="openMessage()">
+        Open your wish ✨
+    </button>
+
+    <div id="message">
+        May your year be filled with happiness,
+        peaceful days, beautiful opportunities,
+        and dreams coming true.
+
+        <br><br>
+        You deserve all the beautiful things
+        life has to offer. 🤍
+
+        <br><br>
+        <b>Have a magical 2027!</b>
+    </div>
+
+    <div class="footer">
+        WITH LOVE ♡
+    </div>
+
+</div>
+
+<script>
+// Snow animation
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 12) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Open the message
+function openMessage() {
+    document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
